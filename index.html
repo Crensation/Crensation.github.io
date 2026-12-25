@@ -12,13 +12,13 @@
         }
 
         :root {
-            --bg: #090d16;
+            --bg: #060911;
             --bg-secondary: #0d1117;
-            --card: rgba(22, 27, 34, 0.78);
+            --card: rgba(19, 24, 33, 0.78);
             --card-solid: #161b22;
-            --card-hover: #1c2128;
+            --card-hover: #1c222d;
             --border: #30363d;
-            --border-bright: #484f58;
+            --border-bright: #58a6ff;
             --text: #c9d1d9;
             --muted: #8b949e;
             --blue: #58a6ff;
@@ -54,7 +54,71 @@
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #30363d;
+            background: #3b434d;
+        }
+
+        /* boot screen overlay */
+        #boot-screen {
+            position: fixed;
+            inset: 0;
+            background-color: #05070d;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            transition: opacity 0.55s ease, visibility 0.55s ease;
+        }
+
+        #boot-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .boot-box {
+            max-width: 520px;
+            width: 100%;
+            background: #0b0f19;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 0 50px rgba(88, 166, 255, 0.15);
+        }
+
+        .boot-log {
+            font-size: 13px;
+            color: var(--green);
+            min-height: 120px;
+            margin-bottom: 16px;
+            white-space: pre-line;
+        }
+
+        .boot-bar-wrap {
+            width: 100%;
+            height: 6px;
+            background: #161b22;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .boot-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
+            transition: width 0.25s ease;
+        }
+
+        .skip-boot {
+            margin-top: 14px;
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 11px;
+            cursor: pointer;
+            text-decoration: underline;
         }
 
         /* top scroll progress bar */
@@ -62,14 +126,15 @@
             position: fixed;
             top: 0;
             left: 0;
-            height: 2px;
+            height: 3px;
             width: 0%;
-            background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
+            background: linear-gradient(90deg, var(--blue), var(--cyan), var(--purple), var(--pink));
             z-index: 100;
+            box-shadow: 0 0 10px rgba(88, 166, 255, 0.7);
             transition: width 0.08s ease-out;
         }
 
-        /* particle canvas background */
+        /* particle & matrix canvas background */
         #bg-canvas {
             position: fixed;
             inset: 0;
@@ -79,84 +144,104 @@
             z-index: -2;
         }
 
-        /* animated floating ambient orbs */
+        /* floating ambient orbs */
         .orb {
             position: fixed;
             border-radius: 50%;
-            filter: blur(90px);
+            filter: blur(95px);
             pointer-events: none;
             z-index: -1;
             opacity: 0.45;
-            animation: floatOrb 18s ease-in-out infinite alternate;
+            animation: floatOrb 16s ease-in-out infinite alternate;
         }
 
         .orb-1 {
-            width: 420px;
-            height: 420px;
-            background: rgba(88, 166, 255, 0.16);
-            top: -100px;
+            width: 450px;
+            height: 450px;
+            background: rgba(88, 166, 255, 0.18);
+            top: -120px;
             left: -80px;
         }
 
         .orb-2 {
-            width: 380px;
-            height: 380px;
-            background: rgba(188, 140, 255, 0.14);
-            bottom: 10%;
-            right: -90px;
-            animation-delay: -6s;
+            width: 400px;
+            height: 400px;
+            background: rgba(188, 140, 255, 0.16);
+            bottom: 8%;
+            right: -100px;
+            animation-delay: -5s;
         }
 
         .orb-3 {
-            width: 300px;
-            height: 300px;
-            background: rgba(243, 75, 125, 0.1);
-            top: 45%;
-            left: 35%;
-            animation-delay: -12s;
+            width: 320px;
+            height: 320px;
+            background: rgba(243, 75, 125, 0.13);
+            top: 42%;
+            left: 32%;
+            animation-delay: -10s;
         }
 
         @keyframes floatOrb {
             0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(40px, 30px) scale(1.08); }
-            100% { transform: translate(-25px, 55px) scale(0.95); }
+            50% { transform: translate(50px, 35px) scale(1.1); }
+            100% { transform: translate(-30px, 60px) scale(0.92); }
         }
 
-        /* mouse spotlight */
+        /* mouse spotlight + click ripples */
         .cursor-glow {
             position: fixed;
-            width: 450px;
-            height: 450px;
+            width: 500px;
+            height: 500px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(88, 166, 255, 0.07) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(88, 166, 255, 0.08) 0%, transparent 70%);
             transform: translate(-50%, -50%);
             pointer-events: none;
             z-index: -1;
-            transition: opacity 0.3s;
+        }
+
+        .click-spark {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border: 2px solid var(--cyan);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0.2);
+            pointer-events: none;
+            z-index: 999;
+            animation: rippleOut 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes rippleOut {
+            to {
+                transform: translate(-50%, -50%) scale(4.5);
+                opacity: 0;
+            }
         }
 
         /* navbar */
         nav {
             position: sticky;
             top: 0;
-            background: rgba(9, 13, 22, 0.78);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(48, 54, 61, 0.7);
+            background: rgba(6, 9, 17, 0.8);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(48, 54, 61, 0.75);
             z-index: 50;
         }
 
         .nav-inner {
-            max-width: 960px;
+            max-width: 1000px;
             margin: 0 auto;
-            padding: 15px 24px;
+            padding: 14px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
         }
 
         .logo {
             color: #f0f6fc;
-            font-weight: 700;
+            font-weight: 800;
             font-size: 16px;
             text-decoration: none;
             display: flex;
@@ -168,13 +253,16 @@
             color: var(--blue);
         }
 
-        .logo:hover span {
-            text-shadow: 0 0 12px rgba(88, 166, 255, 0.6);
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
         }
 
         .nav-links {
             display: flex;
-            gap: 22px;
+            gap: 18px;
         }
 
         .nav-links a {
@@ -193,7 +281,7 @@
             bottom: 0;
             width: 0%;
             height: 2px;
-            background: var(--blue);
+            background: linear-gradient(90deg, var(--blue), var(--purple));
             transition: width 0.25s ease;
         }
 
@@ -205,8 +293,25 @@
             width: 100%;
         }
 
+        .mode-toggle {
+            background: rgba(88, 166, 255, 0.1);
+            border: 1px solid rgba(88, 166, 255, 0.3);
+            color: var(--blue);
+            font-family: inherit;
+            font-size: 11px;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mode-toggle:hover {
+            background: rgba(88, 166, 255, 0.2);
+            transform: translateY(-1px);
+        }
+
         .container {
-            max-width: 960px;
+            max-width: 1000px;
             margin: 0 auto;
             padding: 48px 24px 80px;
         }
@@ -214,21 +319,20 @@
         /* scroll reveal animations */
         .reveal {
             opacity: 0;
-            transform: translateY(28px);
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(32px) scale(0.98);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .reveal.visible {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
         }
 
         /* hero section */
         .hero {
-            padding: 48px 0 64px;
+            padding: 44px 0 64px;
             border-bottom: 1px solid var(--border);
             margin-bottom: 64px;
-            position: relative;
         }
 
         .hero-top-row {
@@ -249,7 +353,7 @@
             border-radius: 999px;
             font-size: 12px;
             color: var(--text);
-            backdrop-filter: blur(6px);
+            backdrop-filter: blur(8px);
         }
 
         .dot {
@@ -257,42 +361,50 @@
             height: 8px;
             border-radius: 50%;
             background-color: var(--green);
-            box-shadow: 0 0 10px var(--green);
-            animation: pulse 2s infinite;
+            box-shadow: 0 0 12px var(--green);
+            animation: pulse 1.8s infinite;
         }
 
         @keyframes pulse {
             0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.3); opacity: 0.5; }
+            50% { transform: scale(1.4); opacity: 0.45; }
         }
 
         .mood-pill {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background-color: rgba(88, 166, 255, 0.08);
-            border: 1px solid rgba(88, 166, 255, 0.25);
-            padding: 6px 12px;
+            background-color: rgba(188, 140, 255, 0.1);
+            border: 1px solid rgba(188, 140, 255, 0.3);
+            padding: 6px 13px;
             border-radius: 999px;
             font-size: 12px;
-            color: var(--blue);
+            color: var(--purple);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .mood-pill:hover {
+            transform: scale(1.05);
         }
 
         h1 {
-            font-size: clamp(32px, 5vw, 48px);
+            font-size: clamp(34px, 5.5vw, 54px);
             color: #f0f6fc;
             font-weight: 800;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.6px;
             margin-bottom: 12px;
-            line-height: 1.2;
+            line-height: 1.15;
         }
 
-        .gradient-name {
-            background: linear-gradient(120deg, #58a6ff, #bc8cff, #f34b7d, #58a6ff);
+        .glitch-name {
+            display: inline-block;
+            background: linear-gradient(120deg, #58a6ff, #39c5cf, #bc8cff, #f34b7d, #58a6ff);
             background-size: 250% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: shineText 6s linear infinite;
+            animation: shineText 5s linear infinite;
+            cursor: pointer;
         }
 
         @keyframes shineText {
@@ -300,20 +412,20 @@
         }
 
         .typing-line {
-            font-size: 18px;
+            font-size: 19px;
             color: var(--cyan);
-            min-height: 30px;
+            min-height: 32px;
             margin-bottom: 20px;
         }
 
         .cursor {
             display: inline-block;
             width: 9px;
-            height: 18px;
+            height: 19px;
             background-color: var(--cyan);
             vertical-align: middle;
             margin-left: 4px;
-            animation: blink 0.9s step-end infinite;
+            animation: blink 0.85s step-end infinite;
         }
 
         @keyframes blink {
@@ -323,7 +435,7 @@
         .hero-desc {
             color: var(--muted);
             font-size: 15px;
-            max-width: 650px;
+            max-width: 660px;
             margin-bottom: 28px;
         }
 
@@ -355,11 +467,7 @@
             background-color: var(--card-hover);
             border-color: var(--blue);
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-        }
-
-        .btn:active {
-            transform: translateY(0);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
         }
 
         .btn-primary {
@@ -371,35 +479,72 @@
 
         .btn-primary:hover {
             background: linear-gradient(135deg, #2ea043, #3fb950);
-            border-color: rgba(240, 246, 252, 0.3);
-            box-shadow: 0 6px 24px rgba(46, 160, 67, 0.3);
+            box-shadow: 0 8px 28px rgba(46, 160, 67, 0.35);
         }
 
-        /* quick stats strip */
+        /* scrolling tech ticker marquee */
+        .marquee-wrap {
+            margin-top: 38px;
+            overflow: hidden;
+            border-top: 1px solid rgba(48, 54, 61, 0.5);
+            border-bottom: 1px solid rgba(48, 54, 61, 0.5);
+            padding: 12px 0;
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 28px;
+            width: max-content;
+            animation: scrollMarquee 24s linear infinite;
+        }
+
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        .marquee-item {
+            font-size: 12px;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .marquee-item span {
+            color: var(--blue);
+        }
+
+        @keyframes scrollMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* stats strip */
         .stats-strip {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 14px;
-            margin-top: 38px;
+            margin-top: 30px;
         }
 
         .stat-box {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 14px 16px;
-            backdrop-filter: blur(6px);
+            border-radius: 10px;
+            padding: 16px 18px;
+            backdrop-filter: blur(8px);
             transition: border-color 0.2s, transform 0.2s;
         }
 
         .stat-box:hover {
-            border-color: var(--border-bright);
-            transform: translateY(-2px);
+            border-color: var(--blue);
+            transform: translateY(-3px);
         }
 
         .stat-num {
-            font-size: 22px;
-            font-weight: 700;
+            font-size: 24px;
+            font-weight: 800;
             color: #f0f6fc;
             margin-bottom: 2px;
         }
@@ -411,7 +556,7 @@
 
         /* section headers */
         section {
-            margin-bottom: 72px;
+            margin-bottom: 76px;
         }
 
         .section-header {
@@ -424,7 +569,7 @@
         }
 
         .section-title {
-            font-size: 20px;
+            font-size: 21px;
             color: #f0f6fc;
             display: flex;
             align-items: center;
@@ -440,13 +585,13 @@
             color: var(--muted);
         }
 
-        /* interactive terminal */
+        /* interactive playable terminal */
         .terminal {
-            background-color: rgba(1, 4, 9, 0.9);
+            background-color: rgba(2, 5, 11, 0.92);
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
         }
 
         .terminal-top {
@@ -456,6 +601,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .win-dots {
@@ -482,6 +629,7 @@
         .terminal-tabs {
             display: flex;
             gap: 6px;
+            flex-wrap: wrap;
         }
 
         .term-tab {
@@ -490,63 +638,87 @@
             color: var(--muted);
             font-family: inherit;
             font-size: 11px;
-            padding: 3px 9px;
-            border-radius: 4px;
+            padding: 4px 10px;
+            border-radius: 5px;
             cursor: pointer;
             transition: all 0.15s;
         }
 
         .term-tab:hover {
             color: var(--text);
-            background: rgba(255, 255, 255, 0.04);
+            background: rgba(255, 255, 255, 0.05);
         }
 
         .term-tab.active {
             color: var(--blue);
-            background: rgba(88, 166, 255, 0.12);
-            border-color: rgba(88, 166, 255, 0.3);
+            background: rgba(88, 166, 255, 0.14);
+            border-color: rgba(88, 166, 255, 0.35);
         }
 
         .terminal-body {
-            padding: 22px;
+            padding: 20px;
             font-size: 13.5px;
-            min-height: 220px;
+            max-height: 280px;
+            overflow-y: auto;
         }
 
         .cmd-line {
             color: var(--green);
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            margin-bottom: 6px;
         }
 
         .cmd-out {
             color: var(--text);
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             padding-left: 14px;
             border-left: 2px solid var(--border);
-            animation: fadeSlide 0.3s ease;
+            white-space: pre-line;
+            animation: fadeSlide 0.25s ease;
+        }
+
+        .terminal-input-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            background: rgba(13, 17, 23, 0.95);
+            border-top: 1px solid var(--border);
+        }
+
+        .prompt-label {
+            color: var(--green);
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        #term-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #f0f6fc;
+            font-family: inherit;
+            font-size: 13px;
         }
 
         @keyframes fadeSlide {
-            from { opacity: 0; transform: translateX(-6px); }
+            from { opacity: 0; transform: translateX(-8px); }
             to { opacity: 1; transform: translateX(0); }
         }
 
-        /* 3D tilt cards grid */
+        /* 3D tilt cards grid with animated glow border */
         .grid-2 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
             gap: 18px;
         }
 
         .tilt-card {
             background-color: var(--card);
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 22px;
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(10px);
             transition: border-color 0.2s, box-shadow 0.2s, transform 0.12s ease-out;
             transform-style: preserve-3d;
             position: relative;
@@ -554,15 +726,15 @@
 
         .tilt-card:hover {
             border-color: var(--blue);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
         }
 
         .card-icon {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             border-radius: 8px;
             background: rgba(88, 166, 255, 0.12);
             color: var(--blue);
@@ -596,42 +768,42 @@
             border-radius: 5px;
             background-color: rgba(88, 166, 255, 0.1);
             color: var(--blue);
-            border: 1px solid rgba(88, 166, 255, 0.2);
+            border: 1px solid rgba(88, 166, 255, 0.22);
         }
 
         .tag-pink {
             background-color: rgba(243, 75, 125, 0.1);
             color: var(--pink);
-            border-color: rgba(243, 75, 125, 0.2);
+            border-color: rgba(243, 75, 125, 0.22);
         }
 
         .tag-purple {
             background-color: rgba(188, 140, 255, 0.1);
             color: var(--purple);
-            border-color: rgba(188, 140, 255, 0.2);
+            border-color: rgba(188, 140, 255, 0.22);
         }
 
         .tag-green {
             background-color: rgba(63, 185, 80, 0.1);
             color: var(--green);
-            border-color: rgba(63, 185, 80, 0.2);
+            border-color: rgba(63, 185, 80, 0.22);
         }
 
-        /* animated skill bars */
+        /* skill bars */
         .skill-list {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 18px;
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 22px;
+            border-radius: 12px;
+            padding: 24px;
         }
 
         .skill-item {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 7px;
         }
 
         .skill-top {
@@ -651,7 +823,7 @@
 
         .bar-track {
             width: 100%;
-            height: 8px;
+            height: 9px;
             background-color: #0d1117;
             border-radius: 999px;
             overflow: hidden;
@@ -662,7 +834,21 @@
             height: 100%;
             width: 0%;
             border-radius: 999px;
-            transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            transition: width 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .bar-fill::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmerBar 2.2s infinite;
+        }
+
+        @keyframes shimmerBar {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
         }
 
         .fill-pink { background: linear-gradient(90deg, #f34b7d, #ff7b9c); }
@@ -674,7 +860,7 @@
         .repo-card {
             background-color: var(--card);
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 24px;
             display: flex;
             flex-direction: column;
@@ -691,7 +877,9 @@
             left: 0;
             right: 0;
             height: 3px;
-            background: linear-gradient(90deg, var(--pink), var(--purple), var(--blue));
+            background: linear-gradient(90deg, var(--pink), var(--purple), var(--blue), var(--cyan));
+            background-size: 200% auto;
+            animation: shineText 4s linear infinite;
         }
 
         .repo-card:hover {
@@ -752,7 +940,7 @@
             gap: 12px;
             font-size: 12px;
             color: var(--muted);
-            padding-top: 10px;
+            padding-top: 12px;
             border-top: 1px solid rgba(48, 54, 61, 0.6);
         }
 
@@ -765,24 +953,43 @@
             margin-right: 6px;
         }
 
-        /* interactive quote & dice box */
+        /* interactive gacha & quote boxes */
+        .interactive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 18px;
+        }
+
         .fun-box {
             background-color: var(--card);
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 22px;
             display: flex;
+            flex-direction: column;
             justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
             gap: 16px;
         }
 
+        .fun-box h3 {
+            font-size: 15px;
+            color: #f0f6fc;
+        }
+
         .fun-text {
-            font-size: 13.5px;
+            font-size: 13px;
             color: var(--text);
-            max-width: 640px;
-            transition: opacity 0.2s;
+            min-height: 44px;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .orb-result {
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: #0d1117;
+            border: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--muted);
         }
 
         footer {
@@ -799,7 +1006,7 @@
 
         @media (max-width: 600px) {
             .nav-links {
-                gap: 14px;
+                gap: 12px;
             }
             .hero {
                 padding: 28px 0 42px;
@@ -808,6 +1015,17 @@
     </style>
 </head>
 <body>
+    <!-- boot sequence overlay -->
+    <div id="boot-screen">
+        <div class="boot-box">
+            <div class="boot-log" id="boot-log"></div>
+            <div class="boot-bar-wrap">
+                <div class="boot-bar" id="boot-bar"></div>
+            </div>
+            <button class="skip-boot" onclick="finishBoot()">skip boot</button>
+        </div>
+    </div>
+
     <div class="scroll-progress" id="scroll-progress"></div>
     <canvas id="bg-canvas"></canvas>
     <div class="orb orb-1"></div>
@@ -818,11 +1036,14 @@
     <nav>
         <div class="nav-inner">
             <a href="#" class="logo">~/<span>crensation</span></a>
-            <div class="nav-links">
-                <a href="#about">about</a>
-                <a href="#coding">what i do</a>
-                <a href="#skills">leveling up</a>
-                <a href="#projects">projects</a>
+            <div class="nav-right">
+                <div class="nav-links">
+                    <a href="#about">terminal</a>
+                    <a href="#coding">what i do</a>
+                    <a href="#skills">skills</a>
+                    <a href="#projects">projects</a>
+                </div>
+                <button class="mode-toggle" id="bg-toggle" onclick="toggleBgMode()">bg: network</button>
             </div>
         </div>
     </nav>
@@ -834,12 +1055,12 @@
                     <span class="dot"></span>
                     <span>currently building random c++ stuff</span>
                 </div>
-                <div class="mood-pill">
-                    <span>status: 😐 am coding</span>
+                <div class="mood-pill" onclick="cycleMood()" title="click to change status">
+                    <span id="mood-text">status: 😐 am coding</span>
                 </div>
             </div>
 
-            <h1>hey, i'm <span class="gradient-name">crensation</span></h1>
+            <h1>hey, i'm <span class="glitch-name" id="name-glitch">crensation</span></h1>
             <div class="typing-line">
                 <span id="typed-text"></span><span class="cursor"></span>
             </div>
@@ -848,9 +1069,32 @@
                 building console games from scratch, and learning how systems work under the hood.
             </p>
             <div class="hero-buttons">
-                <a href="https://github.com/crensation" class="btn btn-primary">github profile</a>
+                <a href="https://github.com" class="btn btn-primary">github profile</a>
                 <a href="#projects" class="btn">featured repo</a>
-                <a href="#about" class="btn">open terminal</a>
+                <a href="#about" class="btn">try terminal</a>
+            </div>
+
+            <!-- scrolling marquee -->
+            <div class="marquee-wrap">
+                <div class="marquee-track">
+                    <div class="marquee-item"><span>//</span> c++17</div>
+                    <div class="marquee-item"><span>//</span> std::vector</div>
+                    <div class="marquee-item"><span>//</span> unordered_map</div>
+                    <div class="marquee-item"><span>//</span> state machines</div>
+                    <div class="marquee-item"><span>//</span> mt19937 rng</div>
+                    <div class="marquee-item"><span>//</span> lambdas</div>
+                    <div class="marquee-item"><span>//</span> string parsing</div>
+                    <div class="marquee-item"><span>//</span> git &amp; github</div>
+                    <!-- duplicated for seamless loop -->
+                    <div class="marquee-item"><span>//</span> c++17</div>
+                    <div class="marquee-item"><span>//</span> std::vector</div>
+                    <div class="marquee-item"><span>//</span> unordered_map</div>
+                    <div class="marquee-item"><span>//</span> state machines</div>
+                    <div class="marquee-item"><span>//</span> mt19937 rng</div>
+                    <div class="marquee-item"><span>//</span> lambdas</div>
+                    <div class="marquee-item"><span>//</span> string parsing</div>
+                    <div class="marquee-item"><span>//</span> git &amp; github</div>
+                </div>
             </div>
 
             <div class="stats-strip">
@@ -871,8 +1115,8 @@
 
         <section id="about" class="reveal">
             <div class="section-header">
-                <h2 class="section-title"><span>#</span> whoami</h2>
-                <span class="section-sub">click tabs to switch files</span>
+                <h2 class="section-title"><span>#</span> interactive terminal</h2>
+                <span class="section-sub">click tabs or type "help" below</span>
             </div>
 
             <div class="terminal">
@@ -884,24 +1128,21 @@
                         <span class="terminal-title">bash — crensation@github</span>
                     </div>
                     <div class="terminal-tabs">
-                        <button class="term-tab active" onclick="switchTab('about', this)">about.txt</button>
-                        <button class="term-tab" onclick="switchTab('setup', this)">setup.txt</button>
-                        <button class="term-tab" onclick="switchTab('mindset', this)">mindset.txt</button>
+                        <button class="term-tab active" onclick="runTerminalCmd('about', this)">about.txt</button>
+                        <button class="term-tab" onclick="runTerminalCmd('setup', this)">setup.txt</button>
+                        <button class="term-tab" onclick="runTerminalCmd('mindset', this)">mindset.txt</button>
+                        <button class="term-tab" onclick="runTerminalCmd('clear', this)">clear</button>
                     </div>
                 </div>
                 <div class="terminal-body" id="terminal-content">
                     <div class="cmd-line">$ cat about.txt</div>
-                    <div class="cmd-out">
-                        i like teaching myself how to code in my free time. instead of just watching 
-                        tutorials forever, i prefer jumping straight into building random drills, 
-                        text games, and custom tools from scratch until the syntax actually sticks.
-                    </div>
+                    <div class="cmd-out">i like teaching myself how to code in my free time. instead of just watching tutorials forever, i prefer jumping straight into building random drills, text games, and custom tools from scratch until the syntax actually sticks.
 
-                    <div class="cmd-line">$ echo $CURRENT_FOCUS</div>
-                    <div class="cmd-out" style="margin-bottom: 0;">
-                        getting cleaner with c++ data structures, string parsing, and turning messy 
-                        prototypes into working projects on github.
-                    </div>
+type "help" in the input bar below to test interactive commands!</div>
+                </div>
+                <div class="terminal-input-row">
+                    <span class="prompt-label">crensation@dev:~$</span>
+                    <input type="text" id="term-input" placeholder="type help, about, setup, skills, matrix, or clear..." autocomplete="off">
                 </div>
             </div>
         </section>
@@ -1028,7 +1269,7 @@
 
             <div class="repo-card">
                 <div class="repo-header">
-                    <a href="https://github.com/crensation/isle-of-origin" class="repo-name">Crensation / isle-of-origin</a>
+                    <a href="https://github.com" class="repo-name">Crensation / isle-of-origin</a>
                     <div class="repo-badges">
                         <span class="repo-badge">public</span>
                         <span class="repo-badge">v0.1.0 release</span>
@@ -1047,22 +1288,33 @@
                 </div>
                 <div class="repo-meta">
                     <span><span class="lang-dot"></span>C++ • built from scratch</span>
-                    <a href="https://github.com/crensation/isle-of-origin" class="btn" style="padding: 5px 12px; font-size: 12px;">open repo →</a>
+                    <a href="https://github.com" class="btn" style="padding: 5px 12px; font-size: 12px;">open repo →</a>
                 </div>
             </div>
         </section>
 
         <section class="reveal">
             <div class="section-header">
-                <h2 class="section-title"><span>#</span> random dev quote</h2>
-                <span class="section-sub">rng roll</span>
+                <h2 class="section-title"><span>#</span> mini rng toys</h2>
+                <span class="section-sub">test my c++ loot tables in browser</span>
             </div>
 
-            <div class="fun-box">
-                <div class="fun-text" id="quote-display">
-                    "if you don't comment your code, you're gonna forget what it does in two weeks."
+            <div class="interactive-grid">
+                <div class="fun-box">
+                    <h3>random dev quote</h3>
+                    <div class="fun-text" id="quote-display">
+                        "if you don't comment your code, you're gonna forget what it does in two weeks."
+                    </div>
+                    <button class="btn" onclick="nextQuote()">roll quote</button>
                 </div>
-                <button class="btn" onclick="nextQuote()">roll another</button>
+
+                <div class="fun-box">
+                    <h3>power orb gacha simulator</h3>
+                    <div class="orb-result" id="orb-display">
+                        click roll to test the 1-1000 mt19937 loot table...
+                    </div>
+                    <button class="btn btn-primary" onclick="rollOrb()">roll power orb</button>
+                </div>
             </div>
         </section>
 
@@ -1073,7 +1325,35 @@
     </div>
 
     <script>
-        // 1. typing animation
+        // 1. quick terminal boot animation
+        const bootLines = [
+            "[ok] initializing crensation.github.io...",
+            "[ok] loading c++17 modules & particle engine...",
+            "[ok] mounting isle-of-origin v0.1.0...",
+            "[ready] welcome :)"
+        ];
+        let bootStep = 0;
+        const bootLog = document.getElementById("boot-log");
+        const bootBar = document.getElementById("boot-bar");
+        const bootScreen = document.getElementById("boot-screen");
+
+        const bootInterval = setInterval(() => {
+            if (bootStep < bootLines.length) {
+                bootLog.textContent += bootLines[bootStep] + "\n";
+                bootStep++;
+                bootBar.style.width = (bootStep / bootLines.length) * 100 + "%";
+            } else {
+                clearInterval(bootInterval);
+                setTimeout(finishBoot, 350);
+            }
+        }, 280);
+
+        function finishBoot() {
+            clearInterval(bootInterval);
+            bootScreen.classList.add("hidden");
+        }
+
+        // 2. typing animation
         const phrases = [
             "just a motivated programmer :)",
             "writing c++ drills & console games",
@@ -1096,7 +1376,7 @@
                 charIndex++;
             }
 
-            let speed = isDeleting ? 32 : 62;
+            let speed = isDeleting ? 30 : 58;
 
             if (!isDeleting && charIndex === current.length) {
                 speed = 1900;
@@ -1104,61 +1384,109 @@
             } else if (isDeleting && charIndex === 0) {
                 isDeleting = false;
                 phraseIndex = (phraseIndex + 1) % phrases.length;
-                speed = 380;
+                speed = 350;
             }
 
             setTimeout(typeLoop, speed);
         }
         typeLoop();
 
-        // 2. interactive terminal tabs
-        const terminalTabs = {
-            about: `
-                <div class="cmd-line">$ cat about.txt</div>
-                <div class="cmd-out">
-                    i like teaching myself how to code in my free time. instead of just watching 
-                    tutorials forever, i prefer jumping straight into building random drills, 
-                    text games, and custom tools from scratch until the syntax actually sticks.
-                </div>
-                <div class="cmd-line">$ echo $CURRENT_FOCUS</div>
-                <div class="cmd-out" style="margin-bottom: 0;">
-                    getting cleaner with c++ data structures, string parsing, and turning messy 
-                    prototypes into working projects on github.
-                </div>
-            `,
-            setup: `
-                <div class="cmd-line">$ cat setup.txt</div>
-                <div class="cmd-out">
-                    • main language: modern c++ (vectors, maps, classes, rng, pointers)<br>
-                    • editor: vs code (one-click run button supremacy)<br>
-                    • version control: github desktop + releases
-                </div>
-                <div class="cmd-line">$ echo $OS</div>
-                <div class="cmd-out" style="margin-bottom: 0;">
-                    windows • compiling .exe builds straight from source
-                </div>
-            `,
-            mindset: `
-                <div class="cmd-line">$ cat mindset.txt</div>
-                <div class="cmd-out">
-                    1. read code line by line and comment what it actually does.<br>
-                    2. keep prototypes in one file when iterating fast.<br>
-                    3. push works-in-progress to github instead of waiting for perfection.
-                </div>
-                <div class="cmd-line">$ echo $GOAL</div>
-                <div class="cmd-out" style="margin-bottom: 0;">
-                    keep getting better one practice drill at a time.
-                </div>
-            `
-        };
-
-        function switchTab(tabKey, btnEl) {
-            document.querySelectorAll(".term-tab").forEach(t => t.classList.remove("active"));
-            btnEl.classList.add("active");
-            document.getElementById("terminal-content").innerHTML = terminalTabs[tabKey];
+        // 3. interactive mood cycler + text scramble on name hover
+        const moods = [
+            "status: 😐 am coding",
+            "status: 🔥 debugging at 2am",
+            "status: 🧠 learning vectors",
+            "status: 🚀 pushing to github"
+        ];
+        let moodIdx = 0;
+        function cycleMood() {
+            moodIdx = (moodIdx + 1) % moods.length;
+            document.getElementById("mood-text").textContent = moods[moodIdx];
         }
 
-        // 3. random quote roller
+        const glitchEl = document.getElementById("name-glitch");
+        const originalName = "crensation";
+        const chars = "!<>-_\\/[]{}—=+*^?#________";
+        glitchEl.addEventListener("mouseenter", () => {
+            let iter = 0;
+            const interval = setInterval(() => {
+                glitchEl.textContent = originalName
+                    .split("")
+                    .map((letter, idx) => {
+                        if (idx < iter) return originalName[idx];
+                        return chars[Math.floor(Math.random() * chars.length)];
+                    })
+                    .join("");
+                if (iter >= originalName.length) clearInterval(interval);
+                iter += 1 / 2;
+            }, 28);
+        });
+
+        // 4. full interactive terminal (tabs + live typed commands)
+        const termContent = document.getElementById("terminal-content");
+        const termInput = document.getElementById("term-input");
+
+        const cmdResponses = {
+            help: "available commands:\n• about   — who i am\n• setup   — tools & language\n• mindset — how i learn\n• skills  — current c++ focus\n• matrix  — toggle matrix rain background\n• clear   — clear terminal screen",
+            about: "i like teaching myself how to code in my free time. instead of just watching tutorials forever, i prefer jumping straight into building random drills, text games, and custom tools from scratch until the syntax actually sticks.",
+            setup: "• main language: modern c++ (vectors, maps, classes, rng, pointers)\n• editor: vs code (one-click run button supremacy)\n• version control: github desktop + releases",
+            mindset: "1. read code line by line and comment what it actually does.\n2. keep prototypes in one file when iterating fast.\n3. push works-in-progress to github instead of waiting for perfection.",
+            skills: "currently practicing: std::vector, std::string manipulation, stringstream parsing, lambdas, and unordered_map dispatchers."
+        };
+
+        function appendTerminal(cmd, output) {
+            const line = document.createElement("div");
+            line.className = "cmd-line";
+            line.textContent = "$ " + cmd;
+
+            const out = document.createElement("div");
+            out.className = "cmd-out";
+            out.textContent = output;
+
+            termContent.appendChild(line);
+            termContent.appendChild(out);
+            termContent.scrollTop = termContent.scrollHeight;
+        }
+
+        function runTerminalCmd(key, btnEl) {
+            if (btnEl) {
+                document.querySelectorAll(".term-tab").forEach(t => t.classList.remove("active"));
+                btnEl.classList.add("active");
+            }
+            if (key === "clear") {
+                termContent.innerHTML = "";
+                return;
+            }
+            if (key === "matrix") {
+                toggleBgMode();
+                appendTerminal("matrix", "toggled background mode -> " + bgMode);
+                return;
+            }
+            if (cmdResponses[key]) {
+                appendTerminal("cat " + key + ".txt", cmdResponses[key]);
+            }
+        }
+
+        termInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                const raw = termInput.value.trim().toLowerCase();
+                termInput.value = "";
+                if (!raw) return;
+
+                if (raw === "clear") {
+                    termContent.innerHTML = "";
+                } else if (raw === "matrix") {
+                    toggleBgMode();
+                    appendTerminal(raw, "switched canvas background to: " + bgMode);
+                } else if (cmdResponses[raw]) {
+                    appendTerminal(raw, cmdResponses[raw]);
+                } else {
+                    appendTerminal(raw, `command not found: '${raw}'. type 'help' to see valid commands.`);
+                }
+            }
+        });
+
+        // 5. random quote roller + power orb gacha simulator
         const quotes = [
             "\"if you don't comment your code, you're gonna forget what it does in two weeks.\"",
             "\"unordered_map + lambdas beats writing 50 else-if blocks every single time.\"",
@@ -1174,16 +1502,37 @@
             quoteEl.style.opacity = "0";
             setTimeout(() => {
                 let idx = Math.floor(Math.random() * quotes.length);
-                if (idx === lastQuote) {
-                    idx = (idx + 1) % quotes.length;
-                }
+                if (idx === lastQuote) idx = (idx + 1) % quotes.length;
                 lastQuote = idx;
                 quoteEl.textContent = quotes[idx];
                 quoteEl.style.opacity = "1";
-            }, 160);
+            }, 150);
         }
 
-        // 4. 3D tilt effect on cards
+        function rollOrb() {
+            const roll = Math.floor(Math.random() * 1000) + 1;
+            const out = document.getElementById("orb-display");
+            let orb = "";
+            let color = "#58a6ff";
+
+            if (roll <= 690) {
+                orb = "elemental orb (69% common)";
+                color = "#39c5cf";
+            } else if (roll <= 940) {
+                orb = "beast orb (25% uncommon)";
+                color = "#3fb950";
+            } else if (roll <= 990) {
+                orb = "tech orb (5% rare)";
+                color = "#bc8cff";
+            } else {
+                orb = "dark orb (1% mythic!!)";
+                color = "#f34b7d";
+            }
+
+            out.innerHTML = `rolled <strong style="color:#f0f6fc">#${roll}</strong> → <span style="color:${color}; font-weight:700">${orb}</span>`;
+        }
+
+        // 6. 3D tilt effect on cards
         document.querySelectorAll(".tilt-card").forEach(card => {
             card.addEventListener("mousemove", (e) => {
                 const rect = card.getBoundingClientRect();
@@ -1191,9 +1540,9 @@
                 const y = e.clientY - rect.top;
                 const centerX = rect.width / 2;
                 const centerY = rect.height / 2;
-                const rotateX = ((y - centerY) / centerY) * -6;
-                const rotateY = ((x - centerX) / centerX) * 6;
-                card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+                const rotateX = ((y - centerY) / centerY) * -7;
+                const rotateY = ((x - centerX) / centerX) * 7;
+                card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
             });
 
             card.addEventListener("mouseleave", () => {
@@ -1201,11 +1550,20 @@
             });
         });
 
-        // 5. mouse glow + scroll progress bar
+        // 7. mouse glow, click ripple sparks & scroll progress
         const cursorGlow = document.getElementById("cursor-glow");
         window.addEventListener("mousemove", (e) => {
             cursorGlow.style.left = e.clientX + "px";
             cursorGlow.style.top = e.clientY + "px";
+        });
+
+        window.addEventListener("click", (e) => {
+            const spark = document.createElement("div");
+            spark.className = "click-spark";
+            spark.style.left = e.clientX + "px";
+            spark.style.top = e.clientY + "px";
+            document.body.appendChild(spark);
+            setTimeout(() => spark.remove(), 600);
         });
 
         window.addEventListener("scroll", () => {
@@ -1215,23 +1573,20 @@
             document.getElementById("scroll-progress").style.width = pct + "%";
         });
 
-        // 6. scroll reveal + animated counters + skill bars
+        // 8. scroll reveal + animated counters + skill bars
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add("visible");
-
-                    // trigger skill bars if inside this section
                     entry.target.querySelectorAll(".bar-fill").forEach(bar => {
                         bar.style.width = bar.dataset.width;
                     });
                 }
             });
-        }, { threshold: 0.15 });
+        }, { threshold: 0.14 });
 
         document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-        // animate hero stat counters on load
         document.querySelectorAll(".stat-num").forEach(el => {
             const target = parseInt(el.dataset.target, 10);
             const prefix = el.dataset.prefix || "";
@@ -1249,65 +1604,94 @@
             }, 30);
         });
 
-        // 7. subtle particle network background
+        // 9. switchable canvas background (particle network OR matrix code rain)
         const canvas = document.getElementById("bg-canvas");
         const ctx = canvas.getContext("2d");
+        let bgMode = "network";
         let particles = [];
+        let matrixDrops = [];
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
+            const cols = Math.floor(canvas.width / 20);
+            matrixDrops = Array(cols).fill(1);
         }
         window.addEventListener("resize", resizeCanvas);
         resizeCanvas();
 
-        const particleCount = Math.min(55, Math.floor(window.innerWidth / 25));
+        const particleCount = Math.min(60, Math.floor(window.innerWidth / 22));
         for (let i = 0; i < particleCount; i++) {
             particles.push({
                 x: Math.random() * canvas.width,
                 y: Math.random() * canvas.height,
-                vx: (Math.random() - 0.5) * 0.45,
-                vy: (Math.random() - 0.5) * 0.45,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
                 size: Math.random() * 1.8 + 0.8
             });
         }
 
-        function animateParticles() {
+        function toggleBgMode() {
+            bgMode = bgMode === "network" ? "matrix" : "network";
+            document.getElementById("bg-toggle").textContent = "bg: " + bgMode;
             ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
 
-            for (let i = 0; i < particles.length; i++) {
-                const p = particles[i];
-                p.x += p.vx;
-                p.y += p.vy;
+        const matrixChars = "01{}[]<>;/*+-=&|c++";
 
-                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        function animateBg() {
+            if (bgMode === "network") {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fillStyle = "rgba(88, 166, 255, 0.35)";
-                ctx.fill();
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
 
-                for (let j = i + 1; j < particles.length; j++) {
-                    const p2 = particles[j];
-                    const dx = p.x - p2.x;
-                    const dy = p.y - p2.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
 
-                    if (dist < 130) {
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(p2.x, p2.y);
-                        ctx.strokeStyle = `rgba(88, 166, 255, ${0.12 * (1 - dist / 130)})`;
-                        ctx.lineWidth = 1;
-                        ctx.stroke();
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = "rgba(88, 166, 255, 0.38)";
+                    ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < 135) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(88, 166, 255, ${0.14 * (1 - dist / 135)})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
                     }
+                }
+            } else {
+                ctx.fillStyle = "rgba(6, 9, 17, 0.08)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = "rgba(63, 185, 80, 0.35)";
+                ctx.font = "14px monospace";
+
+                for (let i = 0; i < matrixDrops.length; i++) {
+                    const text = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+                    ctx.fillText(text, i * 20, matrixDrops[i] * 20);
+
+                    if (matrixDrops[i] * 20 > canvas.height && Math.random() > 0.975) {
+                        matrixDrops[i] = 0;
+                    }
+                    matrixDrops[i]++;
                 }
             }
 
-            requestAnimationFrame(animateParticles);
+            requestAnimationFrame(animateBg);
         }
-        animateParticles();
+        animateBg();
     </script>
 </body>
 </html>
